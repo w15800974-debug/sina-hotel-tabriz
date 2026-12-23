@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-sand-50: #fdfbf7;
+  --color-sand-100: #f7f2e9;
+  --color-sand-200: #ece3d4;
+  --color-sand-300: #d9cbb3;
+  --color-ink-950: #161b1c;
+  --color-ink-900: #1f2628;
+  --color-ink-700: #465052;
+  --color-ink-500: #6b7678;
+  --color-teal-900: #0e3d44;
+  --color-teal-800: #14535c;
+  --color-teal-700: #196873;
+  --color-teal-600: #1f7d8a;
+  --color-teal-100: #dceef0;
+  --color-teal-50: #eef7f8;
+  --color-brick-700: #8f472d;
+  --color-brick-600: #a85838;
+  --color-brick-500: #bf6d48;
+  --color-brick-100: #f7e6dc;
+  --color-gold-500: #b88a44;
+  --color-gold-100: #f5ebd8;
+  --font-sans: var(--font-vazirmatn), "Vazirmatn", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #fdfbf7;
+  color: #1f2628;
+}
+
+body {
+  font-family: var(--font-vazirmatn), "Vazirmatn", system-ui, sans-serif;
+  background-color: #fdfbf7;
+  color: #1f2628;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle Tabriz geometric tile pattern background */
+.tabriz-pattern {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(20, 83, 92, 0.08) 1px, transparent 0),
+    linear-gradient(135deg, rgba(168, 88, 56, 0.03) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(168, 88, 56, 0.03) 25%, transparent 25%);
+  background-size: 26px 26px, 52px 52px, 52px 52px;
+}
+
+/* Subtle dark lapis tile accent */
+.tabriz-pattern-dark {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.09) 1px, transparent 0),
+    linear-gradient(45deg, rgba(184, 138, 68, 0.06) 25%, transparent 25%);
+  background-size: 28px 28px, 56px 56px;
+}
+
+/* Gentle entrance animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes subtleZoom {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out both;
+}
+
+.animate-hero-zoom {
+  animation: subtleZoom 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-up-delay-1,
+  .animate-fade-up-delay-2,
+  .animate-fade-in,
+  .animate-hero-zoom {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Crisp custom scrollbars for admin tables */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f7f2e9;
+}
+::-webkit-scrollbar-thumb {
+  background: #c9bca7;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a89983;
+}
