@@ -42,18 +42,12 @@ export default async function AdminLoginPage({
               ورود به پنل مدیریت هتل
             </h1>
             <p className="text-xs leading-6 text-ink-500">
-              فقط مدیران و پذیرش مجاز (ثبت‌شده در جدول <code>admin_users</code>)
-              امکان ورود دارند.
+              برای دسترسی به داشبورد، مدیریت رزروها و اتاق‌ها وارد حساب کاربری
+              خود شوید.
             </p>
           </div>
 
           <AdminLoginForm nextPath={sp.next ?? "/admin"} />
-
-          <div className="mt-6 rounded-2xl border border-sand-200 bg-sand-50 p-4 text-[11px] leading-6 text-ink-600">
-            برای امنیت بیشتر، ثبت‌نام عمومی در پنل مدیریت غیرفعال است. اولین
-            اکانت ادمین از طریق بخش Authentication در Supabase و افزودن شناسه
-            کاربر به جدول <code>public.admin_users</code> ایجاد می‌شود.
-          </div>
         </div>
 
         <div className="text-center">
